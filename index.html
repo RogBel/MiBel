@@ -7,10 +7,9 @@
   <style>
     :root {
       --bg: #0b0d12;
-      --surface: #121620;
-      --border: rgba(255, 255, 255, 0.12);
       --ink: #f1f5f9;
       --muted: #8b95ad;
+      --line: rgba(255, 255, 255, 0.12);
     }
 
     * {
@@ -20,55 +19,54 @@
     }
 
     body {
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 40px 18px;
+      padding: 44px 20px 64px;
       background: var(--bg);
       color: var(--ink);
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
     }
 
     .page {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
+      margin: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 26px;
+      gap: 28px;
       text-align: center;
     }
 
-    /* 1. Foto arriba */
-    .photo-wrap {
+    /* 1. Foto arriba: proporción natural, sin franjas grises */
+    .photo-box {
       width: 100%;
       max-width: 340px;
-      aspect-ratio: 4 / 5;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
+      background: #0f131b;
     }
 
-    .photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .photo-box img {
       display: block;
+      width: 100%;
+      height: auto;
     }
 
-    /* 2. Identidad y frase al centro */
+    /* 2. Centro: identidad + frase */
     .center-block {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding: 0 8px;
+      padding: 0 6px;
     }
 
     .nick {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.25rem;
+      font-size: 2.3rem;
       font-weight: 500;
       letter-spacing: 0.02em;
       line-height: 1.05;
@@ -76,31 +74,39 @@
 
     .reg {
       font-size: 0.76rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: lowercase;
       color: var(--muted);
     }
 
     .quote {
       margin-top: 6px;
-      font-size: 0.94rem;
-      line-height: 1.65;
-      color: rgba(241, 245, 249, 0.88);
+      font-size: 0.95rem;
+      line-height: 1.72;
+      color: rgba(241, 245, 249, 0.9);
+      max-width: 38ch;
     }
 
-    .divider {
-      width: 44px;
+    .rule {
+      width: 40px;
       height: 1px;
-      background: var(--border);
-      margin: 4px auto;
+      background: var(--line);
     }
 
-    /* 3. Amigos abajo */
+    /* 3. Abajo: amigos */
+    .footer-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
     .friends {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px 18px;
+      align-items: center;
+      gap: 8px 14px;
       font-size: 0.84rem;
       color: var(--muted);
     }
@@ -117,35 +123,41 @@
       border-bottom-color: rgba(241, 245, 249, 0.45);
     }
 
-    /* 4. Play escondido en una esquina */
+    .friends .sep {
+      opacity: 0.35;
+      user-select: none;
+    }
+
+    /* Play escondido en la esquina */
     .stealth-play {
       position: fixed;
       right: 16px;
-      bottom: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 9px;
+      bottom: 14px;
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
-      color: rgba(241, 245, 249, 0.16);
-      font-size: 0.72rem;
+      color: rgba(241, 245, 249, 0.14);
+      font-size: 0.68rem;
       cursor: pointer;
-      transition: opacity 0.25s ease, color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      display: grid;
+      place-items: center;
+      transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
 
     .stealth-play:hover,
+    .stealth-play:focus-visible,
     .stealth-play.playing {
       color: var(--ink);
-      background: rgba(18, 22, 32, 0.9);
-      border-color: var(--border);
+      background: rgba(18, 22, 32, 0.92);
+      border-color: var(--line);
     }
   </style>
 </head>
 <body>
   <main class="page">
-    <div class="photo-wrap">
+    <div class="photo-box">
       <img src="https://i.postimg.cc/bwS0Cm9M/In-Shot20261104182424.png" alt="Bel" />
     </div>
 
@@ -157,17 +169,20 @@
       </p>
     </section>
 
-    <div class="divider" aria-hidden="true"></div>
+    <div class="rule" aria-hidden="true"></div>
 
-    <nav class="friends" aria-label="Amigos">
-      <!-- Cambia los # por los enlaces reales si quieres -->
-      <a href="#">amigo 1</a>
-      <a href="#">amigo 2</a>
-      <a href="#">amigo 3</a>
-    </nav>
+    <footer class="footer-block">
+      <nav class="friends" aria-label="Amigos">
+        <a href="#">amigo 1</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="#">amigo 2</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="#">amigo 3</a>
+      </nav>
+    </footer>
   </main>
 
-  <!-- Play escondido: pon el URL de tu .mp3 de Sulky en data-src -->
+  <!-- Pon el enlace directo del .mp3 de Sulky en data-src -->
   <button
     class="stealth-play"
     id="stealth-play"
@@ -190,8 +205,8 @@
     if (src) audio.src = src;
 
     btn.addEventListener("click", () => {
-      const isPlaying = btn.classList.contains("playing");
-      if (!isPlaying) {
+      const playing = btn.classList.contains("playing");
+      if (!playing) {
         if (audio.src) audio.play().catch(() => {});
         btn.classList.add("playing");
         glyph.textContent = "❚❚";
