@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bel — Unluck</title>
+  <style>
+    :root {
+      --bg-top: #b8bdf2;
+      --bg-mid: #c6c2f0;
+      --bg-bottom: #a5b4e8;
+      --card-bg: rgba(255, 255, 255, 0.34);
+      --card-border: rgba(255, 255, 255, 0.55);
+      --ink: #252842;
+      --muted: #555a7d;
+      --accent: #5b5fc7;
+      --shadow: 0 18px 45px rgba(48, 52, 94, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 18px;
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.48), transparent 42%),
+        radial-gradient(circle at 85% 82%, rgba(139, 148, 235, 0.45), transparent 48%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+    }
+
+    .space-shell {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Tarjeta superior asimétrica: distinta a un bloque centrado rígido */
+    .profile-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .avatar-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .identity-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nick-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .reg-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .quote-text {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #2f3354;
+    }
+
+    /* Fila de corazones interactivos */
+    .hearts-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 6px 14px;
+    }
+
+    .heart-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 999px;
+      transition: transform 0.18s ease, color 0.18s ease;
+      color: rgba(37, 40, 66, 0.58);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.16);
+      color: var(--accent);
+    }
+
+    .heart-btn.active {
+      color: #6d5dfc;
+    }
+
+    .heart-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      fill-opacity: 0;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      transition: fill-opacity 0.2s ease;
+    }
+
+    .heart-btn.active svg {
+      fill-opacity: 1;
+    }
+
+    /* Pieza central con marco suave y pie discreto */
+    .feature-frame {
+      width: 100%;
+      max-width: 340px;
+      padding: 12px;
+      border-radius: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-media {
+      width: 100%;
+      aspect-ratio: 3 / 4.2;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .feature-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feature-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .toggle-note-btn {
+      border: 1px solid rgba(37, 40, 66, 0.18);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-note-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .extra-note {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.42);
+      font-size: 0.86rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .extra-note.open {
+      display: block;
+    }
+
+    @media (max-width: 520px) {
+      .profile-card {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .avatar-box {
+        width: 100%;
+        height: 190px;
+      }
+
+      .feature-frame {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="space-shell">
+    <section class="profile-card" aria-label="Perfil de Bel">
+      <div class="avatar-box">
+        <!-- Cambia este enlace por el avatar de ella -->
+        <img src="https://placehold.co/300x300/e5e7ff/252842?text=Bel" alt="Avatar de Bel" />
+      </div>
+      <div>
+        <div class="identity-top">
+          <h1 class="nick-title">Bel</h1>
+          <span class="reg-tag">Unluck</span>
+        </div>
+        <p class="quote-text">
+          No puedo quedarme triste para siempre en este mundo tan fascinante.
+        </p>
+      </div>
+    </section>
+
+    <div class="hearts-bar" id="hearts-bar" role="group" aria-label="Corazones"></div>
+
+    <section class="feature-frame" aria-label="Ilustración principal">
+      <div class="feature-media">
+        <!-- Cambia este enlace por la imagen o ilustración vertical de ella -->
+        <img src="https://placehold.co/600x860/eef0ff/252842?text=Space+Bel" alt="Ilustración de Bel" />
+      </div>
+      <div class="feature-footer">
+        <span id="hearts-count">0 / 7</span>
+        <button class="toggle-note-btn" type="button" id="toggle-note-btn">Nota</button>
+      </div>
+      <div class="extra-note" id="extra-note">
+        Pequeño rincón de Bel (Unluck) — sencillo, tranquilo y sin copias.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TOTAL_HEARTS = 7;
+    const STORAGE_KEY = "bel_unluck_hearts_v1";
+    const heartsBar = document.getElementById("hearts-bar");
+    const heartsCount = document.getElementById("hearts-count");
+    const toggleNoteBtn = document.getElementById("toggle-note-btn");
+    const extraNote = document.getElementById("extra-note");
+
+    let savedState = Array(TOTAL_HEARTS).fill(false);
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (Array.isArray(parsed) && parsed.length === TOTAL_HEARTS) {
+        savedState = parsed.map(Boolean);
+      }
+    } catch (_) {}
+
+    function renderHearts() {
+      heartsBar.innerHTML = "";
+      let activeCount = 0;
+
+      savedState.forEach((isActive, idx) => {
+        if (isActive) activeCount++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "heart-btn" + (isActive ? " active" : "");
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.setAttribute("aria-label", `Corazón ${idx + 1}`);
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.4l-1.45-1.32C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.54L12 20.4z" />
+          </svg>
+        `;
+        btn.addEventListener("click", () => {
+          savedState[idx] = !savedState[idx];
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState)); } catch (_) {}
+          renderHearts();
+        });
+        heartsBar.appendChild(btn);
+      });
+
+      heartsCount.textContent = `${activeCount} / ${TOTAL_HEARTS}`;
+    }
+
+    toggleNoteBtn.addEventListener("click", () => {
+      extraNote.classList.toggle("open");
+    });
+
+    renderHearts();
+  </script>
+</body>
+</html>
