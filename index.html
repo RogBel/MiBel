@@ -14,10 +14,10 @@
       --border: rgba(154, 178, 224, 0.22);
       --ink: #eef2ff;
       --muted: #9aa6c7;
-      --guitar-main: #e11d48;
-      --guitar-light: #fb7185;
-      --guitar-dark: #881337;
-      --glow: rgba(225, 29, 72, 0.38);
+      --guitar-main: #7f1d1d;
+      --guitar-light: #b91c1c;
+      --guitar-dark: #450a0a;
+      --glow: rgba(153, 27, 27, 0.42);
     }
 
     * {
@@ -34,8 +34,8 @@
       color: var(--ink);
       font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       background:
-        radial-gradient(820px 460px at 16% 18%, rgba(225, 29, 72, 0.14), transparent 62%),
-        radial-gradient(760px 520px at 88% 82%, rgba(124, 111, 214, 0.14), transparent 64%),
+        radial-gradient(820px 460px at 16% 18%, rgba(127, 29, 29, 0.18), transparent 62%),
+        radial-gradient(760px 520px at 88% 82%, rgba(124, 111, 214, 0.12), transparent 64%),
         linear-gradient(155deg, var(--bg-top), var(--bg-mid) 52%, var(--bg-bottom));
       overflow-x: hidden;
     }
@@ -167,7 +167,7 @@
 
     .icon-btn:hover {
       transform: scale(1.06);
-      background: rgba(225, 29, 72, 0.25);
+      background: rgba(127, 29, 29, 0.35);
     }
 
     .volume-pill {
@@ -263,7 +263,6 @@
     .album-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       padding: 9px 15px;
       border-radius: 999px;
       background: var(--glass-strong);
@@ -377,13 +376,13 @@
         <input id="vol" type="range" min="0" max="1" step="0.02" value="0.7" aria-label="Volumen" />
       </div>
 
-      <!-- Silueta SVG de guitarra eléctrica roja -->
-      <svg class="guitar-svg" viewBox="0 0 260 640" role="img" aria-label="Guitarra eléctrica roja">
+      <!-- Silueta SVG de guitarra eléctrica rojo tinto -->
+      <svg class="guitar-svg" viewBox="0 0 260 640" role="img" aria-label="Guitarra eléctrica rojo tinto">
         <defs>
           <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fb7185" />
-            <stop offset="50%" stop-color="#e11d48" />
-            <stop offset="100%" stop-color="#881337" />
+            <stop offset="0%" stop-color="#b91c1c" />
+            <stop offset="50%" stop-color="#7f1d1d" />
+            <stop offset="100%" stop-color="#450a0a" />
           </linearGradient>
           <linearGradient id="neckGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#141a29" />
@@ -393,7 +392,7 @@
         </defs>
 
         <!-- Pala / Headstock -->
-        <path d="M104 12 L152 4 L164 46 L146 92 L116 92 L100 54 Z" fill="url(#bodyGrad)" stroke="#ffe4e6" stroke-width="2" />
+        <path d="M104 12 L152 4 L164 46 L146 92 L116 92 L100 54 Z" fill="url(#bodyGrad)" stroke="#fca5a5" stroke-width="2" />
         <circle cx="104" cy="36" r="4" fill="#fecdd3" />
         <circle cx="101" cy="54" r="4" fill="#fecdd3" />
         <circle cx="106" cy="72" r="4" fill="#fecdd3" />
@@ -403,7 +402,7 @@
 
         <!-- Mástil y trastes -->
         <rect x="116" y="90" width="30" height="270" fill="url(#neckGrad)" />
-        <g fill="#ffe4e6" opacity="0.85">
+        <g fill="#fecdd3" opacity="0.85">
           <polygon points="122,115 140,115 131,134" />
           <polygon points="122,150 140,150 131,169" />
           <polygon points="122,185 140,185 131,204" />
@@ -425,7 +424,7 @@
              C234 360, 226 338, 214 352
              C194 376, 164 372, 146 350 Z"
           fill="url(#bodyGrad)"
-          stroke="#ffe4e6"
+          stroke="#fca5a5"
           stroke-width="2.5"
         />
 
@@ -438,7 +437,7 @@
         <circle cx="196" cy="544" r="7" fill="#121724" />
 
         <!-- Cuerdas -->
-        <g stroke="#fff1f2" stroke-width="1" opacity="0.72">
+        <g stroke="#fee2e2" stroke-width="1" opacity="0.72">
           <line x1="120" y1="90" x2="104" y2="572" />
           <line x1="124" y1="90" x2="115" y2="572" />
           <line x1="129" y1="90" x2="126" y2="572" />
@@ -450,7 +449,7 @@
 
       <div class="player-overlay">
         <!-- Cambia por portada del tema -->
-        <img class="track-thumb" src="https://placehold.co/120x120/2a1220/fb7185?text=GC" alt="Portada" />
+        <img class="track-thumb" src="https://placehold.co/120x120/2a1218/fca5a5?text=GC" alt="Portada" />
         <div class="track-meta">
           <div class="track-title" id="track-title">Sulky — Gustavo Cerati</div>
           <div class="track-sub">Bocanada</div>
@@ -477,7 +476,6 @@
       <div class="bottom-grid">
         <div class="badges-stack">
           <div class="album-chip">
-            <span aria-hidden="true">✦</span>
             <span>Bocanada</span>
           </div>
           <div class="ticket">
@@ -488,7 +486,7 @@
 
         <aside class="polaroid" aria-label="Cuadro de ejemplo">
           <div class="polaroid-img-wrap">
-            <img src="https://u.cubeupload.com/SweetSahumerio11/0n0.png" alt="Cuadro de ejemplo" />
+            <img id="polaroid-img" src="https://i.postimg.cc/bwS0Cm9M/In-Shot20261104182424.png" alt="Cuadro de ejemplo" />
             <div class="polaroid-caption">Mereces lo que sueñas</div>
           </div>
         </aside>
