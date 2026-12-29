@@ -190,7 +190,6 @@
     </footer>
   </main>
 
-  <!-- Ajusta el nombre si tu .mp3 en el repo se llama distinto -->
   <button
     class="stealth-play"
     id="stealth-play"
@@ -202,7 +201,7 @@
     <span id="play-glyph">▶</span>
   </button>
 
-  <audio id="audio" preload="none" loop></audio>
+  <audio id="audio" preload="auto" loop></audio>
 
   <script>
     const heartBtn = document.getElementById("heart-btn");
@@ -216,30 +215,43 @@
     const btn = document.getElementById("stealth-play");
     const glyph = document.getElementById("play-glyph");
     const audio = document.getElementById("audio");
-    const src = btn.dataset.src.trim();
+    const rawSrc = btn.dataset.src.trim();
 
-    if (src) audio.src = src;
+    if (rawSrc) {
+      audio.src = encodeURI(rawSrc);
+    }
 
-    audio.addEventListener("error", () => {
+    function setPausedUI() {
       btn.classList.remove("playing");
       glyph.textContent = "▶";
+    }
+
+    function setPlayingUI() {
+      btn.classList.add("playing");
+      glyph.textContent = "❚❚";
+    }
+
+    audio.addEventListener("playing", setPlayingUI);
+    audio.addEventListener("pause", setPausedUI);
+    audio.addEventListener("error", () => {
+      setPausedUI();
+      btn.title = "Error cargando florida-kilos.mp3";
     });
 
-    btn.addEventListener("click", () => {
-      const playing = btn.classList.contains("playing");
-      if (!playing) {
-        if (audio.src) {
-          audio.play().catch(() => {
-            btn.classList.remove("playing");
-            glyph.textContent = "▶";
-          });
+    btn.addEventListener("click", async () => {
+      if (!audio.src) return;
+
+      if (audio.paused) {
+        try {
+          await audio.play();
+          setPlayingUI();
+        } catch (err) {
+          setPausedUI();
+          console.error("Error al reproducir:", err);
         }
-        btn.classList.add("playing");
-        glyph.textContent = "❚❚";
       } else {
         audio.pause();
-        btn.classList.remove("playing");
-        glyph.textContent = "▶";
+        setPausedUI();
       }
     });
   </script>
