@@ -190,14 +190,14 @@
     </footer>
   </main>
 
-  <!-- Pon el enlace directo del .mp3 (o el nombre del archivo si lo subes al repo) en data-src -->
+  <!-- Ajusta el nombre si tu .mp3 en el repo se llama distinto -->
   <button
     class="stealth-play"
     id="stealth-play"
     type="button"
     aria-label="Reproducir Florida Kilos — Lana Del Rey"
     title="Florida Kilos — Lana Del Rey"
-    data-src=""
+    data-src="florida-kilos.mp3"
   >
     <span id="play-glyph">▶</span>
   </button>
@@ -220,10 +220,20 @@
 
     if (src) audio.src = src;
 
+    audio.addEventListener("error", () => {
+      btn.classList.remove("playing");
+      glyph.textContent = "▶";
+    });
+
     btn.addEventListener("click", () => {
       const playing = btn.classList.contains("playing");
       if (!playing) {
-        if (audio.src) audio.play().catch(() => {});
+        if (audio.src) {
+          audio.play().catch(() => {
+            btn.classList.remove("playing");
+            glyph.textContent = "▶";
+          });
+        }
         btn.classList.add("playing");
         glyph.textContent = "❚❚";
       } else {
