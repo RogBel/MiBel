@@ -103,17 +103,34 @@
       color: var(--muted);
     }
 
-    .marks a {
+    .marks a,
+    .marks button {
       color: inherit;
       text-decoration: none;
       line-height: 1;
-      letter-spacing: 0.08em;
       transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .marks a:hover {
       color: var(--ink);
       transform: translateY(-1px);
+    }
+
+    .heart-btn {
+      background: transparent;
+      border: none;
+      font-size: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .heart-btn:hover {
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .heart-btn.active {
+      color: #facc15;
     }
 
     /* Play escondido en la esquina */
@@ -160,13 +177,15 @@
 
     <footer class="footer-block">
       <nav class="marks" aria-label="Vínculos">
-        <a href="#" aria-label="Amigos 1">✦✦</a>
-        <a href="#" aria-label="Amigos 2">✦</a>
-        <a href="#" aria-label="Amigos 3">✦</a>
-        <a href="#" aria-label="Corazón">♥︎</a>
-        <a href="#" aria-label="Amigos 4">✦</a>
-        <a href="#" aria-label="Amigos 5">✦</a>
-        <a href="#" aria-label="Amigos 6">✦✦</a>
+        <a href="#" aria-label="Amigo 1">✦</a>
+        <a href="#" aria-label="Amigo 2">✦</a>
+        <a href="#" aria-label="Amigo 3">✦</a>
+        <a href="#" aria-label="Amigo 4">✦</a>
+        <button class="heart-btn" id="heart-btn" type="button" aria-label="Corazón" aria-pressed="false">♥︎</button>
+        <a href="#" aria-label="Amigo 5">✦</a>
+        <a href="#" aria-label="Amigo 6">✦</a>
+        <a href="#" aria-label="Amigo 7">✦</a>
+        <a href="#" aria-label="Amigo 8">✦</a>
       </nav>
     </footer>
   </main>
@@ -186,6 +205,12 @@
   <audio id="audio" preload="none"></audio>
 
   <script>
+    const heartBtn = document.getElementById("heart-btn");
+    heartBtn.addEventListener("click", () => {
+      const isActive = heartBtn.classList.toggle("active");
+      heartBtn.setAttribute("aria-pressed", String(isActive));
+    });
+
     const btn = document.getElementById("stealth-play");
     const glyph = document.getElementById("play-glyph");
     const audio = document.getElementById("audio");
