@@ -135,32 +135,27 @@
 
     /* Mini reproductor cápsula debajo de los friends */
     .mini-player {
-      margin-top: 16px;
+      margin-top: 30px;
       width: 100%;
-      max-width: 276px;
-      padding: 7px 11px;
-      border-radius: 14px;
+      max-width: 232px;
+      padding: 5px 9px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.03);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       text-align: left;
     }
 
-    .mini-badge {
+    .mini-cover {
       flex: 0 0 auto;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--ink);
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      display: grid;
-      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0b0b0b;
     }
 
     .mini-meta {
@@ -172,7 +167,7 @@
     }
 
     .mini-title {
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       font-weight: 500;
       color: var(--ink);
       white-space: nowrap;
@@ -181,7 +176,7 @@
     }
 
     .mini-artist {
-      font-size: 0.67rem;
+      font-size: 0.6rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -192,17 +187,17 @@
       flex: 0 0 auto;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .mini-btn {
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.04);
       color: var(--ink);
-      font-size: 0.62rem;
+      font-size: 0.56rem;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -250,7 +245,11 @@
       </nav>
 
       <div class="mini-player" role="region" aria-label="Reproductor de música">
-        <span class="mini-badge" aria-hidden="true">FK</span>
+        <img
+          class="mini-cover"
+          src="https://i.postimg.cc/BbG2XFL0/250x250-000000-80-0-0.jpg"
+          alt="Portada de Florida Kilos"
+        />
         <div class="mini-meta">
           <span class="mini-title">Florida Kilos</span>
           <span class="mini-artist">Lana Del Rey</span>
