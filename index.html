@@ -181,7 +181,7 @@
         <a href="#" aria-label="Amigo 2">✦</a>
         <a href="#" aria-label="Amigo 3">✦</a>
         <a href="#" aria-label="Amigo 4">✦</a>
-        <button class="heart-btn" id="heart-btn" type="button" aria-label="Corazón" aria-pressed="false">♥︎</button>
+        <button class="heart-btn" id="heart-btn" type="button" aria-label="Corazón" aria-pressed="false" data-href="https://xat.me/rog3r">♥︎</button>
         <a href="#" aria-label="Amigo 5">✦</a>
         <a href="#" aria-label="Amigo 6">✦</a>
         <a href="#" aria-label="Amigo 7">✦</a>
@@ -209,6 +209,8 @@
     heartBtn.addEventListener("click", () => {
       const isActive = heartBtn.classList.toggle("active");
       heartBtn.setAttribute("aria-pressed", String(isActive));
+      const href = heartBtn.dataset.href;
+      if (href) window.open(href, "_blank", "noopener,noreferrer");
     });
 
     const btn = document.getElementById("stealth-play");
